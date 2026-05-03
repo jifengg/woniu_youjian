@@ -1,12 +1,20 @@
 {
   "name": "蜗牛右键",
-  "version": "1.0",
+  "version": "2.0",
   "manifest_version": 3,
-  "description": "一款为浏览器提供自定义右键菜单的扩展程序，让您可以更高效地进行网页操作和搜索。",
+  "description": "一款为浏览器提供自定义右键菜单的扩展程序，支持划词搜索、翻译、图片检索、隐私模式等多种实用功能。",
   "author": "jifengg",
   "permissions": [
     "contextMenus",
-    "storage"
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
@@ -27,5 +35,44 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["js/utils.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Q",
+        "mac": "MacCtrl+Q"
+      },
+      "description": "打开快捷搜索面板"
+    },
+    "quick-search": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "MacCtrl+S"
+      },
+      "description": "使用默认搜索引擎搜索选中的文本"
+    },
+    "quick-translate": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "MacCtrl+T"
+      },
+      "description": "翻译选中的文本"
+    },
+    "quick-copy": {
+      "suggested_key": {
+        "default": "Alt+C",
+        "mac": "MacCtrl+C"
+      },
+      "description": "复制选中的文本"
+    }
   }
 }

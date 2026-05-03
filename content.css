@@ -1,0 +1,352 @@
+:root {
+  --woniu-primary: #3b82f6;
+  --woniu-primary-hover: #2563eb;
+  --woniu-success: #10b981;
+  --woniu-warning: #f59e0b;
+  --woniu-danger: #ef4444;
+  
+  --woniu-bg: #ffffff;
+  --woniu-bg-secondary: #f8fafc;
+  --woniu-bg-tertiary: #f1f5f9;
+  --woniu-text: #1e293b;
+  --woniu-text-secondary: #64748b;
+  --woniu-border: #e2e8f0;
+  
+  --woniu-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --woniu-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --woniu-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --woniu-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  
+  --woniu-radius-sm: 4px;
+  --woniu-radius-md: 8px;
+  --woniu-radius-lg: 12px;
+  --woniu-radius-xl: 16px;
+  
+  --woniu-transition-fast: 150ms ease;
+  --woniu-transition-normal: 200ms ease;
+}
+
+.woniu-dark {
+  --woniu-bg: #1e293b;
+  --woniu-bg-secondary: #334155;
+  --woniu-bg-tertiary: #475569;
+  --woniu-text: #f1f5f9;
+  --woniu-text-secondary: #94a3b8;
+  --woniu-border: #475569;
+}
+
+#woniu-floating-toolbar {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: none;
+  padding: 6px 8px;
+  background: var(--woniu-bg) !important;
+  border: 1px solid var(--woniu-border) !important;
+  border-radius: var(--woniu-radius-lg) !important;
+  box-shadow: var(--woniu-shadow-xl) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  line-height: 1 !important;
+  user-select: none !important;
+  pointer-events: auto !important;
+}
+
+.woniu-floating-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.woniu-toolbar-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.woniu-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: var(--woniu-radius-md) !important;
+  background: var(--woniu-bg-secondary) !important;
+  color: var(--woniu-text) !important;
+  cursor: pointer !important;
+  transition: all var(--woniu-transition-fast) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.woniu-btn:hover {
+  background: var(--woniu-bg-tertiary) !important;
+  transform: scale(1.05) !important;
+}
+
+.woniu-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.woniu-btn-copy:hover {
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.woniu-btn-search:hover {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.woniu-btn-translate:hover {
+  background: rgba(168, 85, 247, 0.1) !important;
+}
+
+.woniu-btn-more:hover {
+  background: var(--woniu-bg-tertiary) !important;
+}
+
+.woniu-icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+#woniu-translate-popup {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: none;
+  width: 380px !important;
+  max-width: 90vw !important;
+  background: var(--woniu-bg) !important;
+  border: 1px solid var(--woniu-border) !important;
+  border-radius: var(--woniu-radius-xl) !important;
+  box-shadow: var(--woniu-shadow-xl) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  overflow: hidden !important;
+  pointer-events: auto !important;
+}
+
+.woniu-popup-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 16px !important;
+  background: var(--woniu-bg-secondary) !important;
+  border-bottom: 1px solid var(--woniu-border) !important;
+}
+
+.woniu-popup-title {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--woniu-text) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.woniu-popup-close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: var(--woniu-radius-sm) !important;
+  background: transparent !important;
+  color: var(--woniu-text-secondary) !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  font-weight: normal !important;
+  line-height: 1 !important;
+  transition: all var(--woniu-transition-fast) !important;
+}
+
+.woniu-popup-close:hover {
+  background: var(--woniu-bg-tertiary) !important;
+  color: var(--woniu-text) !important;
+}
+
+.woniu-popup-original,
+.woniu-popup-translation {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--woniu-border) !important;
+}
+
+.woniu-popup-original {
+  background: var(--woniu-bg-secondary) !important;
+}
+
+.woniu-popup-label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--woniu-text-secondary) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-bottom: 6px !important;
+}
+
+.woniu-popup-text {
+  display: block !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--woniu-text) !important;
+  word-break: break-word !important;
+  white-space: pre-wrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#woniu-translation-text {
+  min-height: 40px !important;
+}
+
+.woniu-popup-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  background: var(--woniu-bg-secondary) !important;
+}
+
+.woniu-popup-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 14px !important;
+  margin: 0 !important;
+  border: 1px solid var(--woniu-border) !important;
+  border-radius: var(--woniu-radius-md) !important;
+  background: var(--woniu-bg) !important;
+  color: var(--woniu-text) !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  transition: all var(--woniu-transition-fast) !important;
+}
+
+.woniu-popup-btn:hover {
+  background: var(--woniu-bg-tertiary) !important;
+  border-color: var(--woniu-text-secondary) !important;
+}
+
+.woniu-popup-loading {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 10 !important;
+}
+
+.woniu-dark .woniu-popup-loading {
+  background: rgba(30, 41, 59, 0.9) !important;
+}
+
+.woniu-popup-loading .woniu-spinner {
+  width: 32px !important;
+  height: 32px !important;
+  border: 3px solid var(--woniu-border) !important;
+  border-top-color: var(--woniu-primary) !important;
+  border-radius: 50% !important;
+  animation: woniu-spin 0.8s linear infinite !important;
+}
+
+.woniu-popup-loading span {
+  font-size: 13px !important;
+  color: var(--woniu-text-secondary) !important;
+}
+
+@keyframes woniu-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.woniu-notification {
+  position: fixed !important;
+  top: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  padding: 12px 24px !important;
+  background: #333333 !important;
+  color: white !important;
+  border-radius: var(--woniu-radius-md) !important;
+  box-shadow: var(--woniu-shadow-lg) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  animation: woniu-fade-in 0.3s ease !important;
+}
+
+.woniu-notification.woniu-dark {
+  background: #1e293b !important;
+  border: 1px solid var(--woniu-border) !important;
+}
+
+.woniu-fade-out {
+  animation: woniu-fade-out 0.3s ease forwards !important;
+}
+
+@keyframes woniu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes woniu-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.woniu-extension-notification {
+  position: fixed !important;
+  top: 30px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #333333 !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  z-index: 2147483647 !important;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  animation: woniu-fade-in 0.3s ease !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --woniu-bg: #1e293b;
+    --woniu-bg-secondary: #334155;
+    --woniu-bg-tertiary: #475569;
+    --woniu-text: #f1f5f9;
+    --woniu-text-secondary: #94a3b8;
+    --woniu-border: #475569;
+  }
+}

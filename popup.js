@@ -1,9 +1,3 @@
-let currentSettings = {
-  darkMode: false,
-  defaultSearchEngine: null,
-  defaultTranslateEngine: null
-};
-
 document.addEventListener('DOMContentLoaded', async () => {
   await initPopup();
 });

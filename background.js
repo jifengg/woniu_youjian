@@ -1,6 +1,5 @@
 importScripts('js/utils.js');
 
-let menuConfig = null;
 let extensionSettings = {
   darkMode: false,
   enableFloatingToolbar: true,

@@ -1,16 +1,72 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>快捷搜索工具</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜗牛右键 - 快捷搜索</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="container">
-    <input type="text" id="search-input" placeholder="请输入要搜索的内容..." autofocus autocomplete="off">
-    <div id="search-buttons" class="search-buttons"></div>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="header-left">
+        <span class="logo-icon">🐌</span>
+        <span class="header-title">蜗牛右键</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="切换深色/浅色模式">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <button class="icon-btn settings-btn" id="settings-btn" title="打开设置">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <div class="search-section">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="输入搜索内容..." autofocus autocomplete="off">
+        <button class="clear-btn" id="clear-btn" style="display: none;">✕</button>
+      </div>
+    </div>
+
+    <div class="engine-sections" id="engine-sections">
+      <div class="engine-section" id="search-section">
+        <div class="section-header">
+          <span class="section-icon">🔍</span>
+          <span class="section-title">搜索引擎</span>
+        </div>
+        <div class="engine-grid" id="search-engines">
+        </div>
+      </div>
+
+      <div class="engine-section" id="translate-section">
+        <div class="section-header">
+          <span class="section-icon">🌐</span>
+          <span class="section-title">翻译引擎</span>
+        </div>
+        <div class="engine-grid" id="translate-engines">
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <div class="empty-icon">📭</div>
+      <div class="empty-text">暂无配置的引擎</div>
+      <div class="empty-hint">请前往设置页面配置搜索和翻译引擎</div>
+      <button class="btn btn-primary" id="go-to-settings">打开设置</button>
+    </div>
+
+    <footer class="popup-footer">
+      <span class="footer-version" id="footer-version"></span>
+      <div class="footer-actions">
+        <span class="footer-hint">快捷键: Alt+S 搜索 | Alt+T 翻译 | Alt+C 复制</span>
+      </div>
+    </footer>
   </div>
+
   <script src="js/utils.js"></script>
   <script src="popup.js"></script>
 </body>
